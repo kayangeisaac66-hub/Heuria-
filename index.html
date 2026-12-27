@@ -199,6 +199,7 @@ import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2
 const SUPABASE_URL='https://cvnrczxkmmcfwzcpwqdt.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_CS8P0Aby7O4YpWzOZy97UQ_1Ud_mZTV';
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+window.sb=supabase;
 const $=id=>document.getElementById(id),cats=['All','Property','Land','Businesses','Services','Jobs','Products','Venues'];
 let category='All',user=null,rows=[],saved=new Set(),map=null,markers=null,chatListing=null,resetting=false,intent='user';
 let peer=null,online=new Set(),room=null,roomId=null,names={},botLog=[];
@@ -857,6 +858,40 @@ body.nav-mini #pill{opacity:0!important}
   });
  }
  new MutationObserver(function(){setTimeout(decorate,90)}).observe(convs,{childList:true});
+})();
+</script>
+<style>
+#apple{display:none!important}
+.brandmark{color:#3b9dff!important;-webkit-text-fill-color:#3b9dff!important;background:none!important}
+.gicon{width:18px;height:18px;vertical-align:-4px;margin-right:8px}
+.ma-btn.on{display:revert!important;width:auto!important;height:auto!important;border-radius:0!important;background:none!important;margin:0!important}
+.conv-av.has-status{border-radius:50%;box-shadow:0 0 0 2px #10151d,0 0 0 4px #3b9dff,0 0 14px 4px #3b9dffaa}
+#chat{background:radial-gradient(#3b9dff14 1px,transparent 1.5px) 0 0/22px 22px;padding:12px 6px;gap:6px}
+#chat .bubble{border-radius:4px 18px 18px 18px;background:#1b2735;border-left:3px solid #19c6b4}
+#chat .bubble.mine{border-radius:18px 4px 18px 18px;border-left:0;border-right:3px solid #3b9dff;background:#173a5e}
+#chat .bubble .small{opacity:.55;font-size:10px;text-align:right;margin-top:3px}
+#who{font-weight:700;font-size:17px}
+#msgform{display:flex;gap:8px;align-items:center;background:#19212c;border-radius:30px;padding:6px;border:1px solid #3b9dff55}
+#msgform #msgbody{flex:1;min-width:0;background:none!important;border:0!important;outline:0}
+#msgform button{border-radius:30px!important;background:linear-gradient(135deg,#3b9dff,#19c6b4)!important;border:0!important;color:#041018!important;font-weight:700}
+</style>
+<script>
+(function(){
+ var g=document.getElementById('google');
+ if(g){var i=new Image();i.className='gicon';i.alt='';i.onload=function(){g.prepend(i)};i.src='google.png';}
+ var c=document.getElementById('convs'),t;
+ if(!c)return;
+ async function rings(){
+  if(!window.sb)return;
+  var since=new Date(Date.now()-864e5).toISOString();
+  var r=await window.sb.from('statuses').select('owner_id').gt('created_at',since);
+  var ids=(r.data||[]).map(function(x){return x.owner_id});
+  c.querySelectorAll('.conv').forEach(function(row){
+   var h=row.getAttribute('onclick')||'',a=row.querySelector('.conv-av');
+   if(a)a.classList.toggle('has-status',ids.some(function(id){return h.indexOf(id)>-1}));
+  });
+ }
+ new MutationObserver(function(){clearTimeout(t);t=setTimeout(rings,300)}).observe(c,{childList:true});
 })();
 </script>
 </body>
